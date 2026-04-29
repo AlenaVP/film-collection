@@ -1,16 +1,12 @@
 import filmsData from '../mock-data/films.json';
-
 import { Injectable, computed, signal } from '@angular/core';
-
 import { Film } from '../models/film.model';
 
 @Injectable({
   providedIn: 'root',
 })
 export class Films {
-  // Store the film collection
   films = signal<Film[]>(filmsData as Film[]);
-
   favoritesList = computed(() => this.films().filter((f) => f.isFavorite));
 
   searchQuery = signal('');
