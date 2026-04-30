@@ -11,6 +11,6 @@ export class DurationPipe implements PipeTransform {
     const minutesAmount = value % hourDuration;
     const hoursAmount = (value - minutesAmount) / hourDuration;
 
-    return `${hoursAmount ? `${hoursAmount}h ` : ''}${minutesAmount ?`${minutesAmount}min` : ''}`;
+    return `${hoursAmount ? `${hoursAmount}h ` : ''}${minutesAmount ? `${minutesAmount}min` : ''}`;
   }
 }

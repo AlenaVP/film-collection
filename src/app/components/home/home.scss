@@ -1,4 +1,4 @@
-// home.scss
+/* home */
 .search {
   padding: 24px 32px 16px;
 
@@ -43,32 +43,6 @@
     text-decoration: none;
     color: inherit;
     flex: 1;
-
-    img {
-      width: 100%;
-      aspect-ratio: 2/3;
-      object-fit: cover;
-      display: block;
-    }
-  }
-
-  &__info {
-    padding: 12px;
-  }
-
-  &__title {
-    font-size: 0.95rem;
-    font-weight: 600;
-    margin: 0 0 8px;
-    color: #1a1a1a;
-  }
-
-  &__meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    font-size: 0.8rem;
-    color: #666;
   }
 
   &__btn {
