@@ -1,0 +1,99 @@
+// home.scss
+.search {
+  padding: 24px 32px 16px;
+
+  input {
+    width: 100%;
+    max-width: 480px;
+    padding: 10px 16px;
+    font-size: 1rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.2s;
+
+    &:focus {
+      border-color: #1976d2;
+    }
+  }
+}
+
+.films-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 24px;
+  padding: 16px 32px 32px;
+}
+
+.film-card {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  transition: transform 0.2s, box-shadow 0.2s;
+  background: white;
+  display: flex;
+  flex-direction: column;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  }
+
+  &__link {
+    text-decoration: none;
+    color: inherit;
+    flex: 1;
+
+    img {
+      width: 100%;
+      aspect-ratio: 2/3;
+      object-fit: cover;
+      display: block;
+    }
+  }
+
+  &__info {
+    padding: 12px;
+  }
+
+  &__title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin: 0 0 8px;
+    color: #1a1a1a;
+  }
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 0.8rem;
+    color: #666;
+  }
+
+  &__btn {
+    margin: 0 12px 12px;
+    padding: 8px;
+    width: calc(100% - 24px);
+    border: 1.5px solid #1976d2;
+    border-radius: 6px;
+    background: white;
+    color: #1976d2;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+
+    &:hover {
+      background: #1976d2;
+      color: white;
+    }
+  }
+}
+
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: #999;
+  font-size: 1.1rem;
+  padding: 48px;
+}
