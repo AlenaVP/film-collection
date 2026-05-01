@@ -17,6 +17,12 @@ A small movie catalog application built with Angular 21 as part of the [RS Schoo
 
 ---
 
+## 🌐 Live Demo
+
+[https://alenavp.github.io/film-collection/](https://alenavp.github.io/film-collection/)
+
+---
+
 ## 🛠️ Tech Stack
 
 - **Angular 21** — standalone components, no NgModules
