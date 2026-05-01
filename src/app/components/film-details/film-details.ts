@@ -1,4 +1,4 @@
-import { Component, inject, input, computed } from '@angular/core';
+import { Component, inject, input, computed, output } from '@angular/core';
 import { Location } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 
@@ -20,6 +20,8 @@ export class FilmDetails {
   isDetails = input<boolean>(true);
   filmId = input<number>();
 
+  toggleFavorite= output<number>();;
+
   film = computed(() => {
     const id = this.filmId() ?? Number(this.route.snapshot.params['id']);
     return this.filmService.getFilmById(id) ?? null;
@@ -27,5 +29,12 @@ export class FilmDetails {
 
   onBack() {
     this.location.back();
+  }
+  onToggleFavorite(id: number) {
+    if (this.isDetails()) {
+      this.filmService.toggleFavorite(id);
+    } else {
+      this.toggleFavorite.emit(id);
+    }
   }
 }

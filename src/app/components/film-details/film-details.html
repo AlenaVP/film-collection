@@ -1,6 +1,13 @@
 <div class="details-container">
   @if (film(); as f) {
-    <img [src]="f.posterUrl" [alt]="f.title + ' poster'">
+    <div class="film__poster">
+      @if (isDetails()) {
+        <button class="favorite-btn" (click)="onToggleFavorite(f.id)">{{ f.isFavorite ? '❤️' : '🤍' }}</button>
+      } @else {
+        <span class="favorite-indicator">{{ f.isFavorite ? '❤️' : '🤍' }}</span>
+      }
+      <img [src]="f.posterUrl" [alt]="f.title + ' poster'">
+    </div>
     <div class="film__info">
       <h3 class="film__title">{{ f.title }}</h3>
       <div class="film__meta">
