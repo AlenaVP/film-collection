@@ -1,59 +1,126 @@
-# FilmCollection
+# 🎬 Film Collection
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.8.
+A small movie catalog application built with Angular 21 as part of the [RS School Angular Course](https://rs.school/angular/).
 
-## Development server
+---
 
-To start a local development server, run:
+## 📋 Features
 
-```bash
-ng serve
-```
+- Browse a catalog of 12 films with poster, title, year, genre and rating
+- Search films by title in real time
+- Add or remove films from favorites via button on each card
+- Favorite status indicator (❤️/🤍) on poster — visual in catalog, clickable on detail page
+- View full film details on a separate page (including duration in a human-readable format)
+- Breadcrumb navigation that reflects the current page
+- 404 page for unknown routes
+- Fully responsive layout
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+---
 
-## Code scaffolding
+## 🛠️ Tech Stack
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- **Angular 21** — standalone components, no NgModules
+- **TypeScript** — strict mode enabled
+- **Angular Signals** — all reactivity via `signal()` and `computed()`, no RxJS
+- **Angular Router** — client-side routing with route parameters
+- **SCSS** — plain CSS/SCSS, no UI libraries
 
-```bash
-ng generate component component-name
-```
+---
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## 🚀 How to Run Locally
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+**Prerequisites:** Node.js v22.12.0+
 
 ```bash
-ng test
+# Clone the repository
+git clone https://github.com/AlenaVP/film-collection.git
+cd film-collection
+
+# Install dependencies
+npm install
+
+# Start the development server
+npx ng serve
 ```
 
-## Running end-to-end tests
+Open your browser at `http://localhost:4200`.
 
-For end-to-end (e2e) testing, run:
+---
+
+## 🔍 Linting
 
 ```bash
-ng e2e
+npm run lint
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## 📁 Project Structure
 
-## Additional Resources
+```
+src/
+└── app/
+    ├── components/
+    │   ├── about/           # About page
+    │   ├── breadcrumbs/     # Route-aware breadcrumb navigation
+    │   ├── error404/        # 404 Not Found page
+    │   ├── film-details/     # Film card (catalog) + Film detail page (dual-mode)
+    │   ├── footer/          # App footer
+    │   ├── header/          # App header with navigation
+    │   └── home/            # Catalog page with search
+    ├── directives/
+    │   └── autofocus.ts     # Custom autofocus attribute directive
+    ├── mock-data/
+    │   └── films.json       # Mock film data (12 films)
+    ├── models/
+    │   ├── breadcrumb-item.ts
+    │   └── film.model.ts
+    ├── pipes/
+    │   └── duration-pipe.ts # Converts minutes → "1h 30min" format
+    └── services/
+        └── films.ts         # Global film service with signal-based state
+```
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+---
+
+## ✅ RS School Checklist
+
+### Components
+- [x] Film card accepts data via `input()`
+- [x] Film card notifies parent via `output()`
+- [x] Film list rendered using `@for`
+- [x] Conditional rendering via `@if` ("Nothing found")
+- [x] Details page shows full film information
+- [x] Header, Breadcrumbs, and Footer on every page
+
+### Routing
+- [x] At least 2 routes configured
+- [x] Navigation via `routerLink`
+- [x] URL parameter correctly read on details page
+- [x] Wildcard route handled
+
+### Directive
+- [x] Custom attribute directive created as standalone
+- [x] Sets focus on element when it appears
+- [x] Applied to the search field
+
+### Pipe
+- [x] Custom pipe created as standalone
+- [x] Converts minutes into human-readable duration format
+- [x] Used in the template of at least one component
+
+### Service and Signals
+- [x] Service registered globally
+- [x] Data stored in `signal()`
+- [x] Filtering implemented via `computed()`
+- [x] Search by title works
+
+### Code Quality
+- [x] TypeScript strict mode enabled
+- [x] No linter errors
+- [x] Code organized into logical folders
+- [x] README filled in
+
+---
+
+## 👩‍💻 Author
+
+**Alena** — [GitHub](https://github.com/AlenaVP)
