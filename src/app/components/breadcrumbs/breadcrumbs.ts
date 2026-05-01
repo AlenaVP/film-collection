@@ -23,7 +23,7 @@ export class Breadcrumbs {
   });
 
   breadcrumbs = computed(() => {
-    let breadcrumbItems: BreadcrumbItem[] = [];
+    let breadcrumbItems: BreadcrumbItem[];
     const url: string = this.currentUrl();
     if (url === '/') {
       breadcrumbItems = [{ label: 'Home' }];
