@@ -3,25 +3,7 @@
 </div>
 <div class="films-container">
   @for (film of films(); track film.id) {
-    <div class="film-card">
-      <a class="film-card__link" [routerLink]="['/film', film.id]">
-        <app-film-details
-          [filmId]="film.id"
-          [isDetails]=false
-          (toggleFavorite)="onToggleFavorite(film.id)">
-        </app-film-details>
-      </a>
-      <button
-        class="film-card__btn"
-        (click)="filmService.toggleFavorite(film.id)">
-        {{ film.isFavorite ? '❤️ Remove from favorites' : '🤍 Add to favorites' }}
-      </button>
-      <button
-        class="favorite-btn"
-        (click)="onToggleFavorite(film.id)">
-        {{ film.isFavorite ? '❤️' : '🤍' }}
-      </button>
-    </div>
+    <app-film-card [filmId]="film.id" (toggleFavorite)="onToggleFavorite(film.id)"></app-film-card>
   } @empty {
     <p class="empty">Nothing found</p>
   }

@@ -1,4 +1,4 @@
-import { Component, inject, input, computed, output } from '@angular/core';
+import { Component, inject, input, computed } from '@angular/core';
 import { Location } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 
@@ -10,7 +10,6 @@ import { Films } from '../../services/films';
   imports: [DurationPipe],
   templateUrl: './film-details.html',
   styleUrl: './film-details.scss',
-  host: { '[class.details]': 'isDetails()' },
 })
 export class FilmDetails {
   private location: Location = inject(Location);
@@ -20,10 +19,8 @@ export class FilmDetails {
   isDetails = input<boolean>(true);
   filmId = input<number>();
 
-  toggleFavorite= output<number>();
-
   film = computed(() => {
-    const id = this.filmId() ?? Number(this.route.snapshot.params['id']);
+    const id = Number(this.route.snapshot.params['id']);
     return this.filmService.getFilmById(id) ?? null;
   });
 
@@ -31,12 +28,7 @@ export class FilmDetails {
     this.location.back();
   }
 
-  onToggleFavorite(id: number, event?: MouseEvent) {
-    event?.stopPropagation();
-    if (this.isDetails()) {
-      this.filmService.toggleFavorite(id);
-    } else {
-      this.toggleFavorite.emit(id);
-    }
+  onToggleFavorite(id: number) {
+    this.filmService.toggleFavorite(id);
   }
 }

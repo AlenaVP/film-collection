@@ -29,44 +29,6 @@
   padding: 16px $padding-page 32px;
 }
 
-.film-card {
-  position: relative;
-  border-radius: $border-radius-card;
-  overflow: hidden;
-  box-shadow: $shadow-card;
-  transition: transform $transition, box-shadow $transition;
-  background: $bg-card;
-  display: flex;
-  flex-direction: column;
-
-  &:hover {
-    transform: translateY(-4px);
-    box-shadow: $shadow-card-hover;
-  }
-
-  &__link {
-    text-decoration: none;
-    color: inherit;
-    flex: 1;
-  }
-
-  &__btn {
-    @extend %btn-outlined;
-    margin: 0 12px 12px;
-    padding: 8px;
-    width: calc(100% - 24px);
-    font-size: $font-size-sm;
-  }
-
-  .favorite-btn {
-    @extend %favorite-btn-base;
-    position: absolute;
-    top: 8px;
-    right: 8px;
-    font-size: $font-size-lg;
-  }
-}
-
 .empty {
   @extend %empty-message;
   grid-column: 1 / -1;

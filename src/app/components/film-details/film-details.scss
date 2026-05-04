@@ -3,45 +3,11 @@
 @use '../../../styles/mixins' as *;
 
 :host {
-  img {
-    width: 100%;
-    aspect-ratio: 2/3;
-    object-fit: cover;
-    display: block;
-  }
-
-  &.details {
-    .details-container {
-      @include centered-block($max-width-detail);
-      display: flex;
-      flex-direction: row-reverse;
-      padding: $padding-page;
-      gap: $padding-page;
-    }
-
-    img {
-      width: $detail-poster-width;
-      flex-shrink: 0;
-      border-radius: $border-radius-card;
-      align-self: flex-start;
-    }
-
-    .film__info {
-      display: flex;
-      flex-direction: column;
-      height: $detail-info-height;
-    }
-
-    .film__title {
-      font-size: $font-size-xl;
-      margin-bottom: 12px;
-    }
-
-    .back {
-      align-self: flex-start;
-      margin-top: auto;
-    }
-  }
+  @include centered-block($max-width-detail);
+  display: flex;
+  flex-direction: row-reverse;
+  padding: $padding-page;
+  gap: $padding-page;
 }
 
 .film__poster {
@@ -56,15 +22,28 @@
   font-size: 2.6rem;
 }
 
+img {
+  align-self: flex-start;
+  display: block;
+
+  width: $detail-poster-width;
+  flex-shrink: 0;
+  border-radius: $border-radius-card;
+  object-fit: cover;
+}
+
 .film__info {
+  display: flex;
+  flex-direction: column;
+  height: $detail-info-height;
   padding: 12px;
 }
 
 .film__title {
-  font-size: $font-size-base;
-  font-weight: 600;
-  margin: 0 0 8px;
   color: $text-dark;
+  font-size: $font-size-xl;
+  font-weight: 600;
+  margin-bottom: 12px;
 }
 
 .film__meta {
@@ -85,7 +64,7 @@
 
 .back {
   @extend %btn-outlined;
-  align-self: flex-end;
+  align-self: flex-start;
   margin-top: auto;
   padding: 8px 20px;
   font-size: $font-size-base;

@@ -1,0 +1,25 @@
+@if (film(); as f) {
+  <a class="film-card__link" [routerLink]="['/film', f.id]">
+    <img [src]="f.posterUrl" [alt]="f.title + ' poster'">
+    <div class="film__info">
+      <h3 class="film__title">{{ f.title }}</h3>
+      <div class="film__meta">
+        <span>{{ f.year }}</span>
+        <span>{{ f.genre }}</span>
+        <span>⭐ {{ f.rating }}</span>
+      </div>
+    </div>
+  </a>
+  <button
+    class="film-card__btn"
+    (click)="filmService.toggleFavorite(f.id)">
+    {{ f.isFavorite ? '❤️ Remove from favorites' : '🤍 Add to favorites' }}
+  </button>
+  <button
+    class="favorite-btn"
+    (click)="onToggleFavorite(f.id)">
+    {{ f.isFavorite ? '❤️' : '🤍' }}
+  </button>
+} @else {
+  <p class="empty">Nothing found</p>
+}
