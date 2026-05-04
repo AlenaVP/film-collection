@@ -1,0 +1,58 @@
+@use 'variables' as *;
+
+// Base for all links — no underline, primary color, hover underline
+%link-base {
+  color: $primary;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// White link — for header/footer on dark background
+%link-white {
+  color: $primary-text;
+  text-decoration: none;
+  font-weight: 500;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// Outlined button — primary color border, fills on hover
+%btn-outlined {
+  border: $border-width-btn solid $primary;
+  border-radius: $border-radius-btn;
+  background: $bg-card;
+  color: $primary;
+  cursor: pointer;
+  transition: background $transition, color $transition;
+
+  &:hover {
+    background: $primary;
+    color: $primary-text;
+  }
+}
+
+// Favorite button base — emoji button, no background, scale on hover
+%favorite-btn-base {
+  appearance: none;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  filter: drop-shadow($shadow-sm);
+  transition: transform $transition;
+
+  &:hover {
+    transform: scale(1.25);
+  }
+}
+
+// Empty state message
+%empty-message {
+  text-align: center;
+  color: $text-faint;
+  font-size: $font-size-md;
+}

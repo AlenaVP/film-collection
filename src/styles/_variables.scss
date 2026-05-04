@@ -1,0 +1,54 @@
+// Colors — Brand
+$primary: #1976d2;
+$primary-text: #fff;
+
+// Colors — Text
+$text-dark: #1a1a1a;
+$text-base: #333;
+$text-muted: #555;
+$text-faint: #777;
+$text-empty: #888;
+
+// Colors — Backgrounds
+$bg-light: #f5f5f5;
+$bg-card: #fff;
+
+// Colors — Borders
+$border-light: #e0e0e0;
+
+// Colors — Shadows
+$shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+$shadow-card: 0 2px 8px rgba(0, 0, 0, 0.12);
+$shadow-card-hover: 0 8px 24px rgba(0, 0, 0, 0.18);
+
+// Spacing
+$padding-page: 32px;
+$padding-nav-v: 12px;
+
+// Typography
+$font-size-xs: 0.8rem;
+$font-size-sm: 0.86rem;
+$font-size-nav: 0.875rem;
+$font-size-base: 0.95rem;
+$font-size-md: 1rem;
+$font-size-lg: 1.25rem;
+$font-size-xl: 1.5rem;
+$font-size-404: 5rem;
+$line-height-base: 1.6;
+
+// Borders
+$border-radius-card: 12px;
+$border-radius-btn: 6px;
+$border-radius-input: 8px;
+$border-width-btn: 1.5px;
+
+// Layout
+$max-width-about: 600px;
+$max-width-detail: 900px;
+$detail-poster-width: 300px;
+$detail-info-height: 450px;
+$header-height: 64px;
+$footer-height: 56px;
+
+// Transitions
+$transition: 0.35s ease-in-out;

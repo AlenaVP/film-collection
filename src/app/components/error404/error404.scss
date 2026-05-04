@@ -1,27 +1,24 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/placeholders' as *;
+
 .not-found {
-  text-align: center;
+  @extend %empty-message;
   margin: 80px auto;
 
   h2 {
-    font-size: 5rem;
-    color: #1976d2;
+    font-size: $font-size-404;
+    color: $primary;
     margin: 0;
   }
 
   p {
-    color: #665;
-    font-size: 1.25rem;
+    color: $text-muted;
+    font-size: $font-size-lg;
     margin: 16px 0 32px;
   }
 
   a {
-    color: #1976d2;
-    text-decoration: none;
-    font-size: 1rem;
-
-    &:hover {
-      text-decoration: underline;
-      cursor: pointer;
-    }
+    @extend %link-base;
+    font-size: $font-size-md;
   }
 }

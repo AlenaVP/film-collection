@@ -1,18 +1,16 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/placeholders' as *;
+@use '../../../styles/mixins' as *;
+
 :host {
   display: block;
 }
 
 header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0 32px;
-  height: 64px;
-  background-color: #1976d2;
-  color: white;
+  @include bar-layout($header-height);
 
   h1 {
-    font-size: 1.25rem;
+    font-size: $font-size-lg;
     font-weight: 600;
     margin: 0;
   }
@@ -22,13 +20,7 @@ header {
     gap: 24px;
 
     a {
-      color: white;
-      text-decoration: none;
-      font-weight: 500;
-
-      &:hover {
-        text-decoration: underline;
-      }
+      @extend %link-white;
 
       &.active {
         cursor: default;

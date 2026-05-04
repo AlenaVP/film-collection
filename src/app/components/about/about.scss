@@ -1,27 +1,27 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/placeholders' as *;
+@use '../../../styles/mixins' as *;
+
 .about {
-  max-width: 600px;
-  margin: 48px auto;
-  padding: 0 32px;
+  @include centered-block($max-width-about);
+  margin-top: 48px;
+  margin-bottom: 48px;
+  padding: 0 $padding-page;
 
   h2 {
-    font-size: 1.5rem;
+    font-size: $font-size-xl;
     margin-bottom: 16px;
-    color: #1a1a1a;
+    color: $text-dark;
   }
 
   p {
-    font-size: 1rem;
-    line-height: 1.6;
-    color: #444;
+    font-size: $font-size-md;
+    line-height: $line-height-base;
+    color: $text-base;
     margin-bottom: 12px;
   }
 
   a {
-    color: #1976d2;
-    text-decoration: none;
-
-    &:hover {
-      text-decoration: underline;
-    }
+    @extend %link-base;
   }
 }

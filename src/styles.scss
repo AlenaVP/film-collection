@@ -1,8 +1,13 @@
-* {
+@use 'styles/variables' as *;
+@use 'styles/placeholders';
+@use 'styles/mixins' as *;
+
+*{
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
   font-family: 'Roboto', sans-serif;
+  color: $text-dark;
 }

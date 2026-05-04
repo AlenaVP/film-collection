@@ -1,4 +1,7 @@
-/* film details */
+@use '../../../styles/variables' as *;
+@use '../../../styles/placeholders' as *;
+@use '../../../styles/mixins' as *;
+
 :host {
   img {
     width: 100%;
@@ -9,29 +12,28 @@
 
   &.details {
     .details-container {
+      @include centered-block($max-width-detail);
       display: flex;
       flex-direction: row-reverse;
-      padding: 32px;
-      gap: 32px;
-      max-width: 900px;
-      margin: 0 auto;
+      padding: $padding-page;
+      gap: $padding-page;
     }
 
     img {
-      width: 300px;
-      flex-shrink: 0;          // ← prevent it from shrinking
-      border-radius: 12px;
-      align-self: flex-start;  // ← don't stretch to full height
+      width: $detail-poster-width;
+      flex-shrink: 0;
+      border-radius: $border-radius-card;
+      align-self: flex-start;
     }
 
     .film__info {
       display: flex;
       flex-direction: column;
-      height: 450px;
+      height: $detail-info-height;
     }
 
     .film__title {
-      font-size: 1.5rem;
+      font-size: $font-size-xl;
       margin-bottom: 12px;
     }
 
@@ -47,23 +49,11 @@
 }
 
 .favorite-btn {
+  @extend %favorite-btn-base;
   position: absolute;
   top: 8px;
   right: 8px;
-
-  appearance: none;
-  background-color: transparent;
-  border: none;
-
   font-size: 2.6rem;
-  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.2));
-  
-  cursor: pointer;
-  transition: transform 0.35s ease-in-out;
-
-  &:hover {
-    transform: scale(1.25);
-  }
 }
 
 .film__info {
@@ -71,10 +61,10 @@
 }
 
 .film__title {
-  font-size: 0.95rem;
+  font-size: $font-size-base;
   font-weight: 600;
   margin: 0 0 8px;
-  color: #1a1a1a;
+  color: $text-dark;
 }
 
 .film__meta {
@@ -82,38 +72,26 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: 6px;
-  font-size: 0.8rem;
-  color: #666;
+  font-size: $font-size-xs;
+  color: $text-muted;
 }
 
 .film__description {
-  font-size: 0.95rem;
-  line-height: 1.6;
-  color: #444;
+  font-size: $font-size-base;
+  line-height: $line-height-base;
+  color: $text-base;
   margin: 16px 0;
 }
 
 .back {
+  @extend %btn-outlined;
   align-self: flex-end;
   margin-top: auto;
   padding: 8px 20px;
-  border: 1.5px solid #1976d2;
-  border-radius: 6px;
-  background: white;
-  color: #1976d2;
-  font-size: 0.9rem;
-  cursor: pointer;
-  transition: background 0.2s, color 0.2s;
-
-  &:hover {
-    background: #1976d2;
-    color: white;
-  }
+  font-size: $font-size-base;
 }
 
 .empty {
-  color: #888;
-  font-size: 1.1rem;
+  @extend %empty-message;
   margin: 80px auto;
-  text-align: center;
 }

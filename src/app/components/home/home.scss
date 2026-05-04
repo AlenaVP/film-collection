@@ -1,19 +1,23 @@
-/* home */
+@use '../../../styles/variables' as *;
+@use '../../../styles/placeholders' as *;
+@use '../../../styles/mixins' as *;
+
 .search {
-  padding: 24px 32px 16px;
+  @include page-padding(24px);
+  padding-bottom: 16px;
 
   input {
     width: 100%;
     max-width: 480px;
     padding: 10px 16px;
-    font-size: 1rem;
-    border: 2px solid #e0e0e0;
-    border-radius: 8px;
+    font-size: $font-size-md;
+    border: 2px solid $border-light;
+    border-radius: $border-radius-input;
     outline: none;
-    transition: border-color 0.2s;
+    transition: border-color $transition;
 
     &:focus {
-      border-color: #1976d2;
+      border-color: $primary;
     }
   }
 }
@@ -22,22 +26,22 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: 24px;
-  padding: 16px 32px 32px;
+  padding: 16px $padding-page 32px;
 }
 
 .film-card {
   position: relative;
-  border-radius: 12px;
+  border-radius: $border-radius-card;
   overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
-  transition: transform 0.2s, box-shadow 0.2s;
-  background: white;
+  box-shadow: $shadow-card;
+  transition: transform $transition, box-shadow $transition;
+  background: $bg-card;
   display: flex;
   flex-direction: column;
 
   &:hover {
     transform: translateY(-4px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    box-shadow: $shadow-card-hover;
   }
 
   &__link {
@@ -47,48 +51,24 @@
   }
 
   &__btn {
+    @extend %btn-outlined;
     margin: 0 12px 12px;
     padding: 8px;
     width: calc(100% - 24px);
-    border: 1.5px solid #1976d2;
-    border-radius: 6px;
-    background: white;
-    color: #1976d2;
-    font-size: 0.85rem;
-    cursor: pointer;
-    transition: background 0.2s, color 0.2s;
-
-    &:hover {
-      background: #1976d2;
-      color: white;
-    }
+    font-size: $font-size-sm;
   }
 
   .favorite-btn {
+    @extend %favorite-btn-base;
     position: absolute;
     top: 8px;
     right: 8px;
-
-    appearance: none;
-    background-color: transparent;
-    border: none;
-
-    font-size: 1.25rem;
-    filter: drop-shadow(0 1px 2px rgba(0,0,0,0.2));
-
-    cursor: pointer;
-    transition: transform 0.35s ease-in-out;
-
-    &:hover {
-      transform: scale(1.25);
-    }
+    font-size: $font-size-lg;
   }
 }
 
 .empty {
+  @extend %empty-message;
   grid-column: 1 / -1;
-  text-align: center;
-  color: #999;
-  font-size: 1.1rem;
   padding: 48px;
 }
