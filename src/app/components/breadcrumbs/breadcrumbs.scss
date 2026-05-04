@@ -1,0 +1,25 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/placeholders' as *;
+@use '../../../styles/mixins' as *;
+
+:host {
+  display: block;
+}
+
+nav {
+  @include page-padding($padding-nav-v);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: $bg-light;
+  border-bottom: 1px solid $border-light;
+  font-size: $font-size-nav;
+
+  a {
+    @extend %link-base;
+  }
+
+  span {
+    color: $text-muted;
+  }
+}

@@ -1,0 +1,15 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/placeholders' as *;
+@use '../../../styles/mixins' as *;
+
+:host {
+  display: block;
+}
+
+footer {
+  @include bar-layout($footer-height);
+
+  a {
+    @extend %link-white;
+  }
+}

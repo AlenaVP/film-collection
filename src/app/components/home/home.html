@@ -1,0 +1,10 @@
+<div class="search">
+  <input type="text" name="search" appAutofocus (input)="onSearch($event)">
+</div>
+<div class="films-container">
+  @for (film of films(); track film.id) {
+    <app-film-card [filmId]="film.id" (toggleFavorite)="onToggleFavorite(film.id)"></app-film-card>
+  } @empty {
+    <p class="empty">Nothing found</p>
+  }
+</div>

@@ -1,0 +1,36 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/placeholders' as *;
+@use '../../../styles/mixins' as *;
+
+.search {
+  @include page-padding(24px);
+  padding-bottom: 16px;
+
+  input {
+    width: 100%;
+    max-width: 480px;
+    padding: 10px 16px;
+    font-size: $font-size-md;
+    border: 2px solid $border-light;
+    border-radius: $border-radius-input;
+    outline: none;
+    transition: border-color $transition;
+
+    &:focus {
+      border-color: $primary;
+    }
+  }
+}
+
+.films-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 24px;
+  padding: 16px $padding-page 32px;
+}
+
+.empty {
+  @extend %empty-message;
+  grid-column: 1 / -1;
+  padding: 48px;
+}

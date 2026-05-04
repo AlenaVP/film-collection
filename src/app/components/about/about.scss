@@ -1,0 +1,27 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/placeholders' as *;
+@use '../../../styles/mixins' as *;
+
+.about {
+  @include centered-block($max-width-about);
+  margin-top: 48px;
+  margin-bottom: 48px;
+  padding: 0 $padding-page;
+
+  h2 {
+    font-size: $font-size-xl;
+    margin-bottom: 16px;
+    color: $text-dark;
+  }
+
+  p {
+    font-size: $font-size-md;
+    line-height: $line-height-base;
+    color: $text-base;
+    margin-bottom: 12px;
+  }
+
+  a {
+    @extend %link-base;
+  }
+}

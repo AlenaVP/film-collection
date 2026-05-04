@@ -1,0 +1,8 @@
+<header>
+  <h1>{{ title }}</h1>
+  <nav>
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+    <a routerLink="/about" routerLinkActive="active">About</a>
+    <span class="favorites-count">{{ count() ? '❤️' : '🤍' }} {{ count() }}</span>
+  </nav>
+</header>

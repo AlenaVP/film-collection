@@ -1,0 +1,19 @@
+@if (film(); as f) {
+  <div class="film__poster">
+    <button class="favorite-btn" (click)="onToggleFavorite(f.id)">{{ f.isFavorite ? '❤️' : '🤍' }}</button>
+    <img [src]="f.posterUrl" [alt]="f.title + ' poster'">
+  </div>
+  <div class="film__info">
+    <h3 class="film__title">{{ f.title }}</h3>
+    <div class="film__meta">
+      <span>{{ f.year }}</span>
+      <span>{{ f.genre }}</span>
+      <span class="film__duration">🕐 {{ f.duration | duration}}</span>
+      <span>⭐ {{ f.rating }}</span>
+    </div>
+    <p class="film__description">{{ f.description}}</p>
+    <button class="back" (click)="onBack()">← Back</button>
+  </div>
+} @else {
+  <p class="empty">Nothing found</p>
+}

@@ -1,0 +1,23 @@
+@use 'variables' as *;
+
+// Horizontal bar layout — used by header and footer
+@mixin bar-layout($height) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 $padding-page;
+  height: $height;
+  background-color: $primary;
+  color: $primary-text;
+}
+
+// Page section padding — used by search, breadcrumbs
+@mixin page-padding($v: 12px) {
+  padding: $v $padding-page;
+}
+
+// Centered content block with max-width
+@mixin centered-block($max-width) {
+  max-width: $max-width;
+  margin: 0 auto;
+}

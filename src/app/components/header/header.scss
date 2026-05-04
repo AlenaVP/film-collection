@@ -1,0 +1,38 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/placeholders' as *;
+@use '../../../styles/mixins' as *;
+
+:host {
+  display: block;
+}
+
+header {
+  @include bar-layout($header-height);
+
+  h1 {
+    font-size: $font-size-lg;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  nav {
+    display: flex;
+    gap: 24px;
+
+    a {
+      @extend %link-white;
+
+      &.active {
+        cursor: default;
+        opacity: 0.75;
+        pointer-events: none;
+      }
+    }
+
+    .favorites-count {
+      color: $primary-text;
+      font-size: $font-size-sm;
+      opacity: 0.8;
+    }
+  }
+}

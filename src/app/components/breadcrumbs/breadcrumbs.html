@@ -1,0 +1,10 @@
+<nav>
+  @for (item of breadcrumbs(); track item.label) {
+    @if (!$first) {<span> > </span>}
+    @if (item.link) {
+      <a [routerLink]="item.link">{{ item.label }}</a>
+    } @else {
+      <span>{{ item.label }}</span>
+    }
+  }
+</nav>
