@@ -9,7 +9,7 @@ A small movie catalog application built with Angular 21 as part of the [RS Schoo
 - Browse a catalog of 12 films with poster, title, year, genre and rating
 - Search films by title in real time
 - Add or remove films from favorites via button on each card
-- Favorite status indicator (❤️/🤍) on poster — visual in catalog, clickable on detail page
+- Favorite status clickable indicator (❤️/🤍) on poster and favorites counter in the header
 - View full film details on a separate page (including duration in a human-readable format)
 - Breadcrumb navigation that reflects the current page
 - 404 page for unknown routes
