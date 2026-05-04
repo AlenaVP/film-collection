@@ -20,4 +20,8 @@ export class Home {
     const value = (event.target as HTMLInputElement).value;
     this.filmService.searchQuery.set(value);
   }
+
+  onToggleFavorite(id: number) {
+    this.filmService.toggleFavorite(id);
+  }
 }

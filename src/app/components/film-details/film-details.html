@@ -3,8 +3,6 @@
     <div class="film__poster">
       @if (isDetails()) {
         <button class="favorite-btn" (click)="onToggleFavorite(f.id)">{{ f.isFavorite ? '❤️' : '🤍' }}</button>
-      } @else {
-        <span class="favorite-indicator">{{ f.isFavorite ? '❤️' : '🤍' }}</span>
       }
       <img [src]="f.posterUrl" [alt]="f.title + ' poster'">
     </div>

@@ -26,6 +26,7 @@
 }
 
 .film-card {
+  position: relative;
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
@@ -60,6 +61,26 @@
     &:hover {
       background: #1976d2;
       color: white;
+    }
+  }
+
+  .favorite-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+
+    appearance: none;
+    background-color: transparent;
+    border: none;
+
+    font-size: 1.25rem;
+    filter: drop-shadow(0 1px 2px rgba(0,0,0,0.2));
+
+    cursor: pointer;
+    transition: transform 0.35s ease-in-out;
+
+    &:hover {
+      transform: scale(1.25);
     }
   }
 }

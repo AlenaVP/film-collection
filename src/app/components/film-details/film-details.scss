@@ -46,31 +46,24 @@
   position: relative;
 }
 
-.favorite-btn,
-.favorite-indicator {
+.favorite-btn {
   position: absolute;
   top: 8px;
   right: 8px;
-}
 
-.favorite-btn {
   appearance: none;
   background-color: transparent;
   border: none;
+
   font-size: 2.6rem;
   filter: drop-shadow(0 1px 2px rgba(0,0,0,0.2));
+  
   cursor: pointer;
   transition: transform 0.35s ease-in-out;
 
   &:hover {
     transform: scale(1.25);
   }
-}
-
-.favorite-indicator {
-  font-size: 1.25rem;
-  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.2));
-  pointer-events: none;
 }
 
 .film__info {

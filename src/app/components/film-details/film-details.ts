@@ -20,7 +20,7 @@ export class FilmDetails {
   isDetails = input<boolean>(true);
   filmId = input<number>();
 
-  toggleFavorite= output<number>();;
+  toggleFavorite= output<number>();
 
   film = computed(() => {
     const id = this.filmId() ?? Number(this.route.snapshot.params['id']);
@@ -30,7 +30,9 @@ export class FilmDetails {
   onBack() {
     this.location.back();
   }
-  onToggleFavorite(id: number) {
+
+  onToggleFavorite(id: number, event?: MouseEvent) {
+    event?.stopPropagation();
     if (this.isDetails()) {
       this.filmService.toggleFavorite(id);
     } else {
