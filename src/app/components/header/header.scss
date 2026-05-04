@@ -28,5 +28,11 @@ header {
         pointer-events: none;
       }
     }
+
+    .favorites-count {
+      color: $primary-text;
+      font-size: $font-size-sm;
+      opacity: 0.8;
+    }
   }
 }
