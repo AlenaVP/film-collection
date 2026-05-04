@@ -5,13 +5,18 @@
 :host {
   @include centered-block($max-width-detail);
   display: flex;
-  flex-direction: row-reverse;
+  flex-direction: column-reverse;
   padding: $padding-page;
   gap: $padding-page;
+
+  @media (min-width: 512px) {
+    flex-direction: row-reverse;
+  }
 }
 
 .film__poster {
   position: relative;
+  text-align: end;
 }
 
 .favorite-btn {
@@ -19,24 +24,36 @@
   position: absolute;
   top: 8px;
   right: 8px;
-  font-size: 2.6rem;
+  font-size: $font-size-xl;
+
+  @media (min-width: 764px) {
+    font-size: 2.6rem;
+  }
 }
 
 img {
   align-self: flex-start;
-  display: block;
+  display: inline-block;
 
-  width: $detail-poster-width;
+  width: $detail-poster-tablet-width;
   flex-shrink: 0;
   border-radius: $border-radius-card;
   object-fit: cover;
+
+  @media (min-width: 764px) {
+    width: $detail-poster-width;
+  }
 }
 
 .film__info {
   display: flex;
   flex-direction: column;
-  height: $detail-info-height;
+  height: fit-content;
   padding: 12px;
+
+  @media (min-width: 764px) {
+    height: $detail-info-height;
+  }
 }
 
 .film__title {
